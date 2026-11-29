@@ -33,6 +33,18 @@ repositories:
       panurus-maintainers: maintain
       security-managers: read
     visibility: public
+  - name: panurus-labs
+    teams:
+      lf-staff: maintain
+      panurus-maintainers: maintain
+      security-managers: read
+    visibility: public
+  - name: panurus-paladin
+    teams:
+      lf-staff: maintain
+      panurus-maintainers: maintain
+      security-managers: read
+    visibility: public
   - name: panurus
     teams:
       lf-staff: maintain
