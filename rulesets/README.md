@@ -10,9 +10,9 @@ Each directory is named for a repository and holds one file per ruleset
 defined on that repository. [`_org`](_org) holds the two organization
 rulesets, which repositories inherit.
 
-These files are not the whole picture: `panurus` still has classic branch
-protection on `main`, which is not a ruleset and which `rules.zsh` neither
-reads nor writes. It is described [below](#panurus).
+No repository has classic branch protection, so these files are the whole
+picture. `rules.zsh` neither reads nor writes classic branch protection, so
+keep it that way: protect a branch with a ruleset.
 
 Fields GitHub adds on export (`id`, `source`, `source_type`, timestamps,
 links) are left out, as are two `pull_request` parameters the API returns but
@@ -77,28 +77,17 @@ the `DCO` check required. The sections below list what each repository adds.
 
 | File | Ruleset | Branches | Rules |
 | --- | --- | --- | --- |
-| [`main.json`](panurus/main.json) | main, **evaluate** | default branch | block deletion and force pushes; linear history; required checks `DCO` and `CodeQL` |
+| [`main.json`](panurus/main.json) | main, active | default branch | block deletion and force pushes; linear history; pull request with 1 approval and resolved conversations, squash or rebase only; required checks `DCO` and `CodeQL`, branch must be up to date |
 | [`code-quality-copilot-review-for-default-branch.json`](panurus/code-quality-copilot-review-for-default-branch.json) | Code Quality Copilot review for default branch, **evaluate** | default branch | Copilot code review on every push, drafts included |
 
-Both rulesets are in `evaluate` mode (set on 2026-12-01; they were disabled
-before), so neither enforces anything today: GitHub records under the
-repository's rule insights what each would have blocked, and lets the push or
-merge through. In particular the `CodeQL` check and linear history are not
-required.
+`main` has no bypass actor, so it binds administrators too. The Copilot
+review ruleset is in `evaluate` mode, so it enforces nothing: GitHub records
+under the repository's rule insights what it would have done.
 
-What does protect `main`, beyond the organization DCO ruleset, is classic
-branch protection, which is not recorded as a file here:
-
-| Setting | Value |
-| --- | --- |
-| Pull request reviews | 1 approval; stale reviews not dismissed; no code owner review |
-| Required status checks | `DCO` (app `dco-2`), branch must be up to date |
-| Conversation resolution | required |
-| Force pushes, deletion | blocked |
-| Linear history, signed commits | not required |
-| Applies to administrators | no |
-
-Read it with `gh api repos/LFDT-Panurus/panurus/branches/main/protection`.
+`main` on this repository had classic branch protection until 2026-12-01
+(1 approval, the `DCO` check on an up to date branch, resolved conversations,
+administrators exempt). The `main` ruleset was extended to cover all of it
+and the classic rule was then removed.
 
 ### governance
 
@@ -110,7 +99,7 @@ No bypass actor.
 
 ### .github, panurus-labs, panurus-paladin, TSC
 
-No rulesets of their own and no classic branch protection, so there is no
+No rulesets of their own, so there is no
 directory for them. Only the organization rulesets apply.
 
 ## Required checks
