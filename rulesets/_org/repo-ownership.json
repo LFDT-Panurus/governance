@@ -1,0 +1,36 @@
+{
+  "name": "Repo-ownership",
+  "target": "repository",
+  "enforcement": "active",
+  "conditions": {
+    "repository_name": {
+      "exclude": [],
+      "include": [
+        "~ALL"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "repository_transfer"
+    },
+    {
+      "type": "repository_create"
+    },
+    {
+      "type": "repository_delete"
+    }
+  ],
+  "bypass_actors": [
+    {
+      "actor_id": null,
+      "actor_type": "EnterpriseOwner",
+      "bypass_mode": "always"
+    },
+    {
+      "actor_id": 306394,
+      "actor_type": "Integration",
+      "bypass_mode": "always"
+    }
+  ]
+}
