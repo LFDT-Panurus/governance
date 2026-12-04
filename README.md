@@ -7,6 +7,7 @@
 | Akram Bitar | [AkramBitar][AkramBitar] | akrambitar | <akram@il.ibm.com> |
 | Efrayim Sztokman | [Effi-S][Effi-S] | effi123 | <efrayim.sztokman@ibm.com> |
 | Nitin Singh | [nitsatiisc][nitsatiisc] | nitsatiisc | <nitisin1@in.ibm.com> |
+| Marcus Brandenburger | [mbrandenburger][mbrandenburger] | mbrandenburger | <bur@zurich.ibm.com> |
 
 ## Emeritus Maintainers
 
@@ -23,6 +24,7 @@
 [alexandrosfilios]: https://github.com/alexandrosfilios
 [Effi-S]: https://github.com/Effi-S
 [nitsatiisc]: https://github.com/nitsatiisc
+[mbrandenburger]: https://github.com/mbrandenburger
 [ale-linux]: https://github.com/ale-linux
 [elli-androulaki]: https://github.com/elli-androulaki
 [mffrench]: https://github.com/mffrench
