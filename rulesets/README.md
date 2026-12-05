@@ -77,10 +77,12 @@ the `DCO` check required. The sections below list what each repository adds.
 
 | File | Ruleset | Branches | Rules |
 | --- | --- | --- | --- |
-| [`main.json`](panurus/main.json) | main, active | default branch | block deletion and force pushes; linear history; pull request with 1 approval and resolved conversations, squash or rebase only; required checks `DCO` and `CodeQL`, branch must be up to date |
+| [`main.json`](panurus/main.json) | main, active | default branch | block deletion and force pushes; linear history; pull request with 2 approvals, code owner review, approval of the last push and resolved conversations, stale approvals dismissed on push, squash or rebase only; required checks `DCO` and `CodeQL`, branch must be up to date |
 | [`code-quality-copilot-review-for-default-branch.json`](panurus/code-quality-copilot-review-for-default-branch.json) | Code Quality Copilot review for default branch, **evaluate** | default branch | Copilot code review on every push, drafts included |
 
-`main` has no bypass actor, so it binds administrators too. The Copilot
+`main` has no bypass actor, so it binds administrators too. Code owner
+review only bites for paths that the repository's `CODEOWNERS` file assigns
+to someone; without that file it requires nothing. The Copilot
 review ruleset is in `evaluate` mode, so it enforces nothing: GitHub records
 under the repository's rule insights what it would have done.
 
